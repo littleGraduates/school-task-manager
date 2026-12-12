@@ -1,4 +1,4 @@
-# CI/CD — auto-deploy to Hostgator (cPanel pull model)
+# CI/CD — auto-deploy to HostingRaja (cPanel pull model)
 
 ## How it works
 
@@ -85,6 +85,11 @@ The Action ships **code**, not databases. Once the first deploy lands files in t
 
 ## How to inspect a deploy
 
+The final cPanel task checks the GitHub origin and publishes the checkout commit to
+`/build-id.txt`. Actions compares it with the main commit and probes `/login.php`.
+Check the cPanel deployment log if the revision stays stale.
+
+
 | Where | What you see |
 |---|---|
 | GitHub → **Actions** tab | Lint logs, UAPI HTTP responses (cPanel returns JSON with `status`, `messages`, `errors`) |
@@ -93,7 +98,7 @@ The Action ships **code**, not databases. Once the first deploy lands files in t
 
 ## Manual trigger
 
-GitHub → **Actions** → **Deploy to Hostgator (cPanel pull)** → **Run workflow** → main → **Run workflow**.
+GitHub → **Actions** → **Deploy school-task-manager to cPanel** → **Run workflow** → main → **Run workflow**.
 
 ## Forcing a clean slate
 

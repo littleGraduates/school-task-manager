@@ -46,7 +46,7 @@ jobs:
           echo "::add-mask::${HOST}"
           echo "CPANEL_HOST_CLEAN=${HOST}" >> "$GITHUB_ENV"
 
-      - name: 1/2 — Pull latest from origin (git fetch + reset to remote)
+      - name: 1/3 — Pull latest from origin (git fetch + reset to remote)
         run: |
           set -e
           curl -sS --fail-with-body -X POST \
@@ -58,7 +58,7 @@ jobs:
           # cPanel returns 200 even on logical errors; surface them.
           jq -e '.status == 1' /tmp/pull.json > /dev/null || (cat /tmp/pull.json; exit 1)
 
-      - name: 2/2 — Run .cpanel.yml deployment task (rsync to docroot)
+      - name: 2/3 — Run .cpanel.yml deployment task (rsync to docroot)
         run: |
           set -e
           curl -sS --fail-with-body -X POST \
@@ -68,16 +68,18 @@ jobs:
             | tee /tmp/deploy.json
           jq -e '.status == 1' /tmp/deploy.json > /dev/null || (cat /tmp/deploy.json; exit 1)
 
-      - name: "3/3 — Self-test (probe the live URL)"
+      - name: "3/3 — Verify the published revision and login page"
         run: |
-          set +e
-          sleep 6
-          STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
-            "https://lgtaskmanager.thelittlegraduates.in/login.php?_=$(date +%s)")
-          echo "GET /login.php → HTTP $STATUS"
-          if [ "$STATUS" != "200" ] && [ "$STATUS" != "302" ]; then
-            echo "::error::Live URL returned $STATUS — the deploy looks complete but the URL is dead."
-            echo "::error::Check ~/last-lgtm-deploy.log on the server and verify file permissions (dirs 755, files 644)."
-            exit 1
-          fi
-          echo "::notice::Site is live."
+          set -euo pipefail
+          host=https://lgtaskmanager.thelittlegraduates.in
+          for attempt in {1..15}; do
+            if live=$(curl -fsS --max-time 8 "$host/build-id.txt?_=$(date +%s)") && [[ "$live" == "$GITHUB_SHA" ]]; then
+              status=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' "$host/login.php?_=$(date +%s)")
+              [[ "$status" == 200 || "$status" == 302 ]] || { echo "::error::Login returned HTTP $status"; exit 1; }
+              echo "Live commit $GITHUB_SHA confirmed, login HTTP $status"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The expected revision did not reach the live site."
+          exit 1

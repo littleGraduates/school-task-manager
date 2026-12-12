@@ -21,3 +21,11 @@ deployment:
     - /bin/cp $HOME/last-lgtm-deploy.log $HOME/thelittlegraduates.in/lgtaskmanager/last-deploy.log
     - /bin/chmod 644 $HOME/thelittlegraduates.in/lgtaskmanager/last-deploy.log
     - /bin/rm -f $HOME/thelittlegraduates.in/lgtaskmanager/whoami.php $HOME/thelittlegraduates.in/lgtaskmanager/probe.txt $HOME/thelittlegraduates.in/lgtaskmanager/probe-nested.txt $HOME/thelittlegraduates.in/lgtaskmanager/probe-bare.txt $HOME/whoami.php $HOME/lgtaskmanager/whoami.php $HOME/lgtaskmanager/probe.txt $HOME/lgtaskmanager/probe-bare.txt
+    # Only publish a commit from the expected organization after copying the site.
+    - >-
+      repo="$HOME/repos/LGTaskManager" &&
+      test "$(git -C "$repo" remote get-url origin)" = https://github.com/littleGraduates/school-task-manager.git &&
+      marker="$HOME/last-lgtm-build.tmp" &&
+      git -C "$repo" rev-parse --verify HEAD > "$marker" &&
+      /bin/chmod 644 "$marker" &&
+      /bin/mv -f "$marker" "$HOME/thelittlegraduates.in/lgtaskmanager/build-id.txt"
