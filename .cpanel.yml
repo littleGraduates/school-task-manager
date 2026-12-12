@@ -5,6 +5,8 @@
 # silently corrupts deploys.
 deployment:
   tasks:
+    # Keep this existing cPanel checkout on the canonical GitHub URL.
+    - git -C "$HOME/repos/LGTaskManager" remote set-url origin https://github.com/littleGraduates/school-task-manager.git
     - /usr/bin/rsync -av --checksum --no-perms --omit-dir-times --exclude='.git/' --exclude='.github/' --exclude='.gitignore' --exclude='.cpanel.yml' --exclude='README.md' --exclude='DEPLOY.md' --exclude='CICD.md' --exclude='includes/config.php' ./ $HOME/thelittlegraduates.in/lgtaskmanager/ > $HOME/last-lgtm-deploy.log 2>&1
     # Critical: fix permissions so the web server can read every file. cPanel's
     # git-deploy worker runs with a restrictive umask (which causes folders to

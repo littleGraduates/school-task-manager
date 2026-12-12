@@ -1,4 +1,4 @@
-name: Deploy to Hostgator (cPanel pull)
+name: Deploy school-task-manager to cPanel
 
 on:
   push:

@@ -24,7 +24,7 @@ Two options:
 ### Option A — Git (cleanest, if your plan has Git Version Control)
 
 1. cPanel → **Git Version Control → Create**.
-2. Clone URL: `https://github.com/vinodamz/LGTaskManager.git`
+2. Clone URL: `https://github.com/littleGraduates/school-task-manager.git`
 3. Repository path: `/home/<cpaneluser>/public_html/tasks` (or wherever your subdomain points)
 4. Branch: `main`. Click **Create**.
 5. To pull updates later: same panel → **Manage → Pull or Deploy**.

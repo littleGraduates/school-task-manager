@@ -27,7 +27,7 @@ over HTTPS in an `Authorization` header). cPanel itself fetches from GitHub.
 
 1. cPanel → **Git Version Control** → **Create**.
 2. **Clone a Repository** ON.
-3. Clone URL: `https://github.com/vinodamz/LGTaskManager.git`
+3. Clone URL: `https://github.com/littleGraduates/school-task-manager.git`
 4. Repository path: `/home/ideyyfbn/repos/LGTaskManager`
    (use a path OUTSIDE the docroot, so `.git/` never gets web-served)
 5. Repository Name: `LGTaskManager`. **Create**.
