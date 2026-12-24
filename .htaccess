@@ -1,5 +1,13 @@
 # Protect includes directory from direct web access
 RewriteEngine On
+
+# The Task Manager is closed (December 2026). Every address shows the notice.
+# build-id.txt stays readable because the deploy checks it.
+# To open the app again, delete these three lines. The database is untouched.
+RewriteCond %{REQUEST_URI} !^/(closed\.html|build-id\.txt)$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ /closed.html [R=302,L]
+
 RewriteRule ^includes/.*$ - [F,L]
 RewriteRule ^sql/.*$ - [F,L]
 

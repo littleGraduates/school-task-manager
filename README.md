@@ -1,5 +1,9 @@
 # LG Task Manager
 
+> **Closed since December 2026.** Every page shows `closed.html`, which points staff to
+> [mtt.thelittlegraduates.in](https://mtt.thelittlegraduates.in). The code and the database are
+> kept. To open the app again, delete the "Task Manager is closed" lines in `.htaccess`.
+
 Internal task tracker for Little Graduates staff. PHP + MySQL, designed to drop into
 a Hostgator cPanel shared-hosting subdomain.
 
